@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  /* Linear 暗色调 */
+  --bg-primary: #0a0a0b;
+  --bg-secondary: #111113;
+  --bg-tertiary: #18181b;
+  --bg-hover: #1f1f23;
+  --border-default: #27272a;
+  --border-focus: #52525b;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-default: #3b82f6;
+  --accent-hover: #60a5fa;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* 状态颜色 */
+.status-backlog { --status-color: #71717a; }
+.status-ready { --status-color: #fbbf24; }
+.status-running { --status-color: #3b82f6; }
+.status-blocked { --status-color: #ef4444; }
+.status-waiting { --status-color: #a855f7; }
+.status-done { --status-color: #22c55e; }
