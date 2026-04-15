@@ -1,0 +1,55 @@
+{
+  "exportedAt": "2026-04-15T11:06:00+08:00",
+  "source": "openclaw cron list --json (gateway http://127.0.0.1:18789)",
+  "note": "This file is a snapshot export of the OpenClaw Gateway cron jobs related to LinearClaw.",
+  "jobs": [
+    {
+      "id": "2fbe7d99-5e86-491f-9e9c-1631f709fb1a",
+      "agentId": "main",
+      "sessionKey": "agent:main:main",
+      "name": "LinearClaw Overdue Check",
+      "enabled": true,
+      "schedule": { "kind": "cron", "expr": "0 */6 * * *", "tz": "Asia/Shanghai", "staggerMs": 300000 },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": { "kind": "agentTurn", "message": "LinearClaw 逾期任务检查。\n\n读取 config/tasks.json，检查逾期任务。\n工作流程：\n1. 读取 ~/.openclaw/workspace/linearclaw/config/tasks.json\n2. 检查 p0/p1/p2 中的任务是否有 overdue\n3. 如果有逾期任务，发送警报到主 session\n4. 格式化警告消息，包含任务 ID、标题、逾期天数\n\n⚠️ 如果有逾期任务，必须发送通知！\n✅ 如果没有逾期任务，静默返回 HEARTBEAT_OK" },
+      "delivery": { "mode": "announce", "channel": "webchat" }
+    },
+    {
+      "id": "983280e6-5223-4778-a7ec-cc74b29fa3f2",
+      "agentId": "main",
+      "sessionKey": "agent:main:main",
+      "name": "LinearClaw Daily Report",
+      "enabled": true,
+      "schedule": { "kind": "cron", "expr": "0 9 * * *", "tz": "Asia/Shanghai" },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": { "kind": "agentTurn", "message": "生成 LinearClaw 每日任务报告。\n\n调用 API: GET http://localhost:3777/api/v1/memory/report\n\n工作流程：\n1. 调用报告 API\n2. 获取 Markdown 格式的报告\n3. 发送报告到主 session\n\n报告格式：\n## 📅 每日任务报告 - [日期]\n\n### 📊 统计\n### ⚠️ 逾期任务\n### 📅 即将到期\n### 💡 今日建议" },
+      "delivery": { "mode": "announce", "channel": "webchat" }
+    },
+    {
+      "id": "389928f2-3f84-4ca1-9b3a-37723aeb713e",
+      "agentId": "main",
+      "sessionKey": "agent:main:main",
+      "name": "LinearClaw Weekly Review",
+      "enabled": true,
+      "schedule": { "kind": "cron", "expr": "0 9 * * 1", "tz": "Asia/Shanghai" },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": { "kind": "agentTurn", "message": "LinearClaw 每周任务回顾。\n\n工作流程：\n1. 读取 tasks.json\n2. 统计本周完成的任务\n3. 列出当前待办任务\n4. 检查定期任务执行情况\n5. 生成本周回顾报告\n\n报告格式：\n## 📊 每周任务回顾 - [日期范围]\n\n### ✅ 本周完成\n### 📋 当前待办\n### 🔄 定期任务状态\n### 📈 效率分析\n### 🎯 下周计划" },
+      "delivery": { "mode": "announce", "channel": "webchat" }
+    },
+    {
+      "id": "e0d824b7-425c-437d-9045-075821599d99",
+      "agentId": "linearclaw",
+      "name": "due-task-checker",
+      "enabled": true,
+      "schedule": { "kind": "cron", "expr": "0 6 * * *", "tz": "Asia/Shanghai", "staggerMs": 300000 },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": { "kind": "agentTurn", "message": "检查即将到期任务，调用 http://localhost:3777/api/v1/tasks/due/upcoming?days=1 生成警告" },
+      "delivery": { "mode": "announce", "channel": "webchat" },
+      "description": "每日凌晨检查即将到期任务（24小时内），并生成警告报告"
+    }
+  ]
+}
